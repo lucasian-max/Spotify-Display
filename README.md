@@ -27,6 +27,21 @@ The cover of the Spotify Display.
 
 The wiring diagram. 
 
+## Firmware Setup
+
+1. **Prepare the sketch folder.** The Arduino IDE requires the sketch to sit in a folder with the same name as the `.ino` file. Copy `Firmware/spotify_display.ino` into a new folder named `spotify_display/` (or rename the `Firmware` folder to `spotify_display`) before opening it.
+
+2. **Install the libraries.** The sketch includes `ArduinoJson`, `Adafruit_GFX`, `Adafruit_ST7735`, and `SpotifyEsp32`:
+   - `Libraries/` bundles the Adafruit GFX, Adafruit ST7735, and SpotifyEsp32 (v3.0.0) zips. Install them with Sketch → Include Library → Add .ZIP Library..., or unzip them into your Arduino `libraries/` folder.
+   - Install ArduinoJson, Adafruit BusIO, and Adafruit seesaw Library from the Library Manager; these dependencies are not bundled.
+   - `WiFi`, `WiFiClientSecure`, `SPI`, and `SD` ship with the ESP32 Arduino core. Install the `esp32` board package (by Espressif) in the Boards Manager and select your ESP32 model under Tools → Board.
+
+3. **Create a Spotify app.** In the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard/applications), create an app, enable the Web API, add the redirect URI `https://spotifyesp32.vercel.app/api/spotify/callback`, and copy your Client ID and Client Secret.
+
+4. **Get a refresh token.** Follow the flow in the bundled SpotifyEsp32 README (see its `loginExample` sketch or its v3 video tutorial): run the login example once with your WiFi and app credentials, complete the login URL shown in the Serial Monitor, and copy the refresh token it prints. The display sketch uses the three-argument constructor, `Spotify sp(CLIENT_ID, CLIENT_SECRET, REFRESH_TOKEN)`, so it re-authenticates automatically on boot instead of repeating the browser login.
+
+5. **Fill in your credentials locally.** Near the top of `spotify_display.ino`, set the `SSID`, `PASSWORD`, `CLIENT_ID`, `CLIENT_SECRET`, and `REFRESH_TOKEN` constants without committing their values, then upload the sketch to the ESP32 with the Serial Monitor open at 115200 baud. Because SpotifyEsp32 uses HTTPS, if the sketch does not fit in flash, select a larger partition scheme under Tools (the library README suggests increasing the application partition above the default 1.2 MB).
+
 | Name                      | Purpose                                                                                               | Quantity | Total Cost (USD) | Link | Distributor |
 |---------------------------|-------------------------------------------------------------------------------------------------------|----------|------------------|------|-------------|
 | Breadboard                | To test if the components all do their assigned function before putting them in the case.            | 1        | 1.63             | https://www.aliexpress.com/item/1005007113555303.html | AliExpress |
